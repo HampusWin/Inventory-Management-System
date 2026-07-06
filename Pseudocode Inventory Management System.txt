@@ -1,0 +1,21 @@
+START
+
+Create an inventory list
+
+FOR each item
+    Store item name, stock quantity, and reorder level
+END FOR
+
+WHEN stock is updated
+    Find the item
+    Update its quantity
+
+    IF quantity is below reorder level
+        Add item to reorder list
+    END IF
+END WHEN
+
+Display all items
+Display items that need reordering
+
+END
