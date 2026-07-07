@@ -1,21 +1,86 @@
 START
 
-Create an inventory list
+IMPORT random module
 
-FOR each item
-    Store item name, stock quantity, and reorder level
-END FOR
+CREATE InventoryItem class
+    STORE item ID, item name, quantity, and reorder level
 
-WHEN stock is updated
-    Find the item
-    Update its quantity
+    FUNCTION needs_reorder()
+        IF quantity is less than reorder level THEN
+            RETURN true
+        ELSE
+            RETURN false
+        END IF
+    END FUNCTION
+END CLASS
 
-    IF quantity is below reorder level
-        Add item to reorder list
-    END IF
-END WHEN
 
-Display all items
-Display items that need reordering
+CREATE Inventory class
+    CREATE dictionary to store inventory items using item ID as the key
+
+    FUNCTION add_item(item)
+        ADD item to dictionary
+    END FUNCTION
+
+    FUNCTION update_stock(item_id, amount)
+        IF item_id exists in dictionary THEN
+            UPDATE item quantity by amount
+
+            IF quantity is less than 0 THEN
+                SET quantity to 0
+            END IF
+        ELSE
+            DISPLAY "Item not found"
+        END IF
+    END FUNCTION
+
+    FUNCTION get_reorder_items()
+        CREATE empty reorder list
+
+        FOR each item in inventory dictionary
+            IF item needs reorder THEN
+                ADD item to reorder list
+            END IF
+        END FOR
+
+        RETURN reorder list
+    END FUNCTION
+
+    FUNCTION reorder_items()
+        FOR each item in inventory dictionary
+            IF item needs reorder THEN
+                DISPLAY reordering message
+                SET quantity to reorder level
+            END IF
+        END FOR
+    END FUNCTION
+
+    FUNCTION display_report()
+        SORT inventory items by quantity from lowest to highest
+
+        DISPLAY inventory report
+
+        FOR each item in sorted inventory
+            DISPLAY item name, quantity, and reorder level
+        END FOR
+    END FUNCTION
+END CLASS
+
+
+CREATE inventory object
+
+ADD items to inventory with random stock quantities
+
+RANDOMLY choose an item
+RANDOMLY choose a stock change amount
+UPDATE stock for chosen item
+
+DISPLAY inventory report
+
+DISPLAY items needing reorder
+
+AUTOMATICALLY reorder items below reorder level
+
+DISPLAY updated inventory report
 
 END
