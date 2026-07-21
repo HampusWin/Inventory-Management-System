@@ -2,7 +2,7 @@ import random
 
 #Class used to represent one item in the inventory
 class InventoryItem:
-    # Constructor method used to create a new inventory item
+    #Constructor method used to create a new inventory item
     def __init__(self, item_id, name, quantity, reorder_level):
         self.item_id = item_id              # Unique ID for the item
         self.name = name                    # Name of the item
